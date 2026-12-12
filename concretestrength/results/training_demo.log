@@ -1,0 +1,18 @@
+Comparing tree counts on validation (test excluded).
+Trees=50: validation RMSE=4.788752 MPa
+Trees=100: validation RMSE=4.793947 MPa
+Trees=200: validation RMSE=4.790552 MPa
+Trees=300: validation RMSE=4.765425 MPa
+Trees=500: validation RMSE=4.786774 MPa
+Trees=700: validation RMSE=4.775633 MPa
+Selected Random Forest tree count: 300
+Dataset: 1005 records, 8 features.
+Split: train=703, validation=151, test=151.
+
+Validation results:
+- Multiple Linear Regression: MAE=8.127 MPa, RMSE=10.304 MPa, R2=0.580
+- Random Forest Regression: MAE=3.264 MPa, RMSE=4.765 MPa, R2=0.910
+
+Selected model: Random Forest Regression
+Test: MAE=3.382 MPa, RMSE=4.732 MPa, R2=0.918
+Saved model to models\best_model.joblib

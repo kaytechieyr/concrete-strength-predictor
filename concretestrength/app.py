@@ -94,6 +94,9 @@ def main() -> None:
     st.divider()
     st.subheader("Informasi model")
     st.write(f"Model terpilih: **{metadata['selected_model']}**")
+    tuning = metadata.get("random_forest_tuning")
+    if tuning:
+        st.write(f"Jumlah pohon Random Forest hasil validation: **{tuning['selected_n_estimators']}**")
     metric_1, metric_2, metric_3 = st.columns(3)
     metric_1.metric("MAE test", f"{metrics['MAE (MPa)']:.2f} MPa")
     metric_2.metric("RMSE test", f"{metrics['RMSE (MPa)']:.2f} MPa")

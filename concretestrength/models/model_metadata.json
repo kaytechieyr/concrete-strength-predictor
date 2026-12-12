@@ -9,6 +9,57 @@
   },
   "selected_model": "Random Forest Regression",
   "selection_metric": "RMSE validation terendah",
+  "random_forest_tuning": {
+    "candidate_tree_counts": [
+      50,
+      100,
+      200,
+      300,
+      500,
+      700
+    ],
+    "selected_n_estimators": 300,
+    "criterion": "RMSE validation terendah; jika sama persis, pilih pohon lebih sedikit",
+    "scope": "Terbaik di antara kandidat pada satu split dan random_state=42; bukan optimum global",
+    "validation_results": [
+      {
+        "n_estimators": 50,
+        "MAE (MPa)": 3.307249403973507,
+        "RMSE (MPa)": 4.788751831080404,
+        "R2": 0.9091936716481351
+      },
+      {
+        "n_estimators": 100,
+        "MAE (MPa)": 3.2990408167770426,
+        "RMSE (MPa)": 4.793947354161453,
+        "R2": 0.9089965253677741
+      },
+      {
+        "n_estimators": 200,
+        "MAE (MPa)": 3.276441758120468,
+        "RMSE (MPa)": 4.7905521740429595,
+        "R2": 0.9091253810910961
+      },
+      {
+        "n_estimators": 300,
+        "MAE (MPa)": 3.2635473126248336,
+        "RMSE (MPa)": 4.765424694681155,
+        "R2": 0.910076194873827
+      },
+      {
+        "n_estimators": 500,
+        "MAE (MPa)": 3.2772305029959083,
+        "RMSE (MPa)": 4.7867736670265595,
+        "R2": 0.9092686777122221
+      },
+      {
+        "n_estimators": 700,
+        "MAE (MPa)": 3.263554596341836,
+        "RMSE (MPa)": 4.775632807685264,
+        "R2": 0.9096905270244481
+      }
+    ]
+  },
   "features": [
     "Cement",
     "Blast Furnace Slag",
@@ -28,20 +79,20 @@
   },
   "validation_metrics": {
     "Multiple Linear Regression": {
-      "MAE (MPa)": 8.12660733353243,
-      "RMSE (MPa)": 10.3038617258604,
-      "R2": 0.5795914908108709
+      "MAE (MPa)": 8.126607333532426,
+      "RMSE (MPa)": 10.303861725860397,
+      "R2": 0.5795914908108712
     },
     "Random Forest Regression": {
-      "MAE (MPa)": 3.256217897613795,
-      "RMSE (MPa)": 4.7535209450391465,
-      "R2": 0.9105248824916214
+      "MAE (MPa)": 3.2635473126248336,
+      "RMSE (MPa)": 4.765424694681156,
+      "R2": 0.910076194873827
     }
   },
   "test_metrics_selected_model": {
-    "MAE (MPa)": 3.3907555760538224,
-    "RMSE (MPa)": 4.734288935763395,
-    "R2": 0.9182692473175442
+    "MAE (MPa)": 3.3818179969515416,
+    "RMSE (MPa)": 4.732073532230491,
+    "R2": 0.9183457209911082
   },
   "feature_ranges": {
     "Cement": {
@@ -88,35 +139,35 @@
   "feature_importance": [
     {
       "Feature": "Age",
-      "Importance": 0.3545202215688918
+      "Importance": 0.35449029367739326
     },
     {
       "Feature": "Cement",
-      "Importance": 0.30670900307817506
+      "Importance": 0.30658414465591377
     },
     {
       "Feature": "Water",
-      "Importance": 0.1011585163516648
+      "Importance": 0.10106991854552949
     },
     {
       "Feature": "Blast Furnace Slag",
-      "Importance": 0.07573960317522702
+      "Importance": 0.0757934431303476
     },
     {
       "Feature": "Superplasticizer",
-      "Importance": 0.07276892145868583
+      "Importance": 0.0727271291102743
     },
     {
       "Feature": "Fine Aggregate",
-      "Importance": 0.042701935286165914
+      "Importance": 0.04266544584663331
     },
     {
       "Feature": "Coarse Aggregate",
-      "Importance": 0.02851870464420757
+      "Importance": 0.028712146668710525
     },
     {
       "Feature": "Fly Ash",
-      "Importance": 0.017883094436982012
+      "Importance": 0.017957478365197833
     }
   ]
 }

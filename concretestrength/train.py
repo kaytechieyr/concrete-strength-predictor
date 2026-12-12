@@ -35,6 +35,7 @@ FEATURE_COLUMNS = [
 ]
 TARGET_COLUMN = "Concrete compressive strength"
 RANDOM_STATE = 42
+TREE_COUNTS = (50, 100, 200, 300, 500, 700)
 
 
 def load_data(data_path: Path = DATA_PATH) -> pd.DataFrame:
@@ -79,12 +80,12 @@ def split_data(
     )
 
 
-def build_candidates() -> dict[str, object]:
+def build_candidates(n_estimators: int = 100) -> dict[str, object]:
     """Return the two regression methods compared in the study."""
     return {
         "Multiple Linear Regression": LinearRegression(),
         "Random Forest Regression": RandomForestRegressor(
-            n_estimators=300,
+            n_estimators=n_estimators,
             random_state=RANDOM_STATE,
             n_jobs=-1,
         ),
@@ -98,6 +99,22 @@ def regression_metrics(actual: pd.Series, predicted: np.ndarray) -> dict[str, fl
         "RMSE (MPa)": float(np.sqrt(mean_squared_error(actual, predicted))),
         "R2": float(r2_score(actual, predicted)),
     }
+
+
+def tune_tree_count(train: pd.DataFrame, validation: pd.DataFrame) -> tuple[int, pd.DataFrame]:
+    """Choose tree count using validation only; test data is never passed here."""
+    rows = []
+    for count in TREE_COUNTS:
+        model = build_candidates(count)["Random Forest Regression"]
+        model.fit(train[FEATURE_COLUMNS], train[TARGET_COLUMN])
+        prediction = model.predict(validation[FEATURE_COLUMNS])
+        scores = regression_metrics(validation[TARGET_COLUMN], prediction)
+        rows.append({"n_estimators": count, **scores})
+        print(f"Trees={count}: validation RMSE={scores['RMSE (MPa)']:.6f} MPa", flush=True)
+    table = pd.DataFrame(rows)
+    # Exact metric ties prefer fewer trees; rounded display values are not used.
+    winner = table.sort_values(["RMSE (MPa)", "n_estimators"]).iloc[0]
+    return int(winner["n_estimators"]), table
 
 
 def save_joblib(model: object, model_path: Path) -> None:
@@ -173,7 +190,10 @@ def save_prediction_plot(actual: pd.Series, predicted: np.ndarray) -> None:
 def main() -> None:
     data = load_data()
     train, validation, test = split_data(data)
-    candidates = build_candidates()
+    print("Comparing tree counts on validation (test excluded).", flush=True)
+    best_tree_count, tree_search = tune_tree_count(train, validation)
+    candidates = build_candidates(best_tree_count)
+    print(f"Selected Random Forest tree count: {best_tree_count}", flush=True)
 
     rows: list[dict[str, object]] = []
     validation_scores: dict[str, dict[str, float]] = {}
@@ -210,6 +230,14 @@ def main() -> None:
     selected_test_metrics = regression_metrics(test[TARGET_COLUMN], selected_prediction)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    tree_search.to_csv(RESULTS_DIR / "tree_count_comparison.csv", index=False)
+    figure, axis = plt.subplots(figsize=(7, 4.5))
+    axis.plot(tree_search["n_estimators"], tree_search["RMSE (MPa)"], marker="o")
+    axis.set(xlabel="Jumlah pohon", ylabel="RMSE validation (MPa)", title="Perbandingan Jumlah Pohon Random Forest")
+    axis.grid(alpha=0.25)
+    figure.tight_layout()
+    figure.savefig(RESULTS_DIR / "tree_count_comparison.png", dpi=180)
+    plt.close(figure)
     comparison = pd.DataFrame(rows)
     comparison.to_csv(RESULTS_DIR / "model_comparison.csv", index=False)
     pd.DataFrame({
@@ -253,6 +281,13 @@ def main() -> None:
         },
         "selected_model": selected_name,
         "selection_metric": "RMSE validation terendah",
+        "random_forest_tuning": {
+            "candidate_tree_counts": list(TREE_COUNTS),
+            "selected_n_estimators": best_tree_count,
+            "criterion": "RMSE validation terendah; jika sama persis, pilih pohon lebih sedikit",
+            "scope": "Terbaik di antara kandidat pada satu split dan random_state=42; bukan optimum global",
+            "validation_results": tree_search.to_dict(orient="records"),
+        },
         "features": FEATURE_COLUMNS,
         "target": TARGET_COLUMN,
         "split": {
