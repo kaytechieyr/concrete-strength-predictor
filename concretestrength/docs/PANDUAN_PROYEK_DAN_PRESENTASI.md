@@ -57,9 +57,9 @@ Nilai mendekati 1 menunjukkan model menjelaskan variasi target dengan lebih baik
 | Model | Split | MAE | RMSE | R² |
 |---|---|---:|---:|---:|
 | Multiple Linear Regression | Validation | 8,13 MPa | 10,30 MPa | 0,580 |
-| Random Forest Regression | Validation | 3,26 MPa | 4,77 MPa | 0,910 |
+| Random Forest Regression | Validation | 3,29 MPa | 4,74 MPa | 0,911 |
 | Multiple Linear Regression | Test | 8,81 MPa | 11,01 MPa | 0,558 |
-| Random Forest Regression | Test | 3,38 MPa | 4,73 MPa | 0,918 |
+| Random Forest Regression | Test | 3,42 MPa | 4,77 MPa | 0,917 |
 
 Random Forest dipilih karena memiliki RMSE validation paling rendah. Nilai test hanya dipakai untuk menilai performa akhir, bukan untuk memilih model.
 
@@ -81,17 +81,21 @@ Random Forest dipilih karena memiliki RMSE validation paling rendah. Nilai test 
 
 ## Pemilihan jumlah pohon berdasarkan hasil validation
 
-Random Forest dibandingkan pada 50, 100, 200, 300, 500, dan 700 pohon. Setiap kandidat dilatih pada 703 data training dan dievaluasi pada 151 data validation yang sama, dengan random_state=42 serta pengaturan lain tetap. Jumlah pohon dipilih berdasarkan RMSE validation terendah; jika nilainya sama persis, dipilih jumlah pohon lebih sedikit. Data test tidak digunakan dalam pemilihan. Kandidat ditetapkan untuk menjelajahi ukuran ensemble dari 50 hingga 700, bukan berdasarkan kombinasi fitur.
+Hasil acuan di bawah berasal dari notebook Colab yang dieksekusi untuk laporan. Versi paket pelatihan dikunci dalam `requirements-training.txt` dan dicantumkan pada cell persiapan notebook. Hasil lama sebelum penyamaan versi tidak digunakan sebagai angka acuan laporan.
+
+Setiap kandidat dilatih pada 703 data training dan dinilai pada 151 data validation yang sama, dengan random_state=42 dan pengaturan lain tetap. Pilihan ditentukan menggunakan RMSE sebelum pembulatan; jika sama persis, dipilih jumlah pohon lebih sedikit. Data test tidak digunakan untuk memilih konfigurasi.
 
 | Jumlah pohon | RMSE validation (MPa) |
 |---:|---:|
-| 50 | 4.788752 |
-| 100 | 4.793947 |
-| 200 | 4.790552 |
-| 300 | 4.765425 |
-| 500 | 4.786774 |
-| 700 | 4.775633 |
+| 50 | 4.735492 |
+| 100 | 4.765267 |
+| 200 | 4.778578 |
+| 300 | 4.753521 |
+| 500 | 4.792510 |
+| 700 | 4.781958 |
 
-Sebanyak 300 pohon dipilih karena memiliki RMSE validation terendah di antara enam kandidat tersebut. Ini bukan bukti bahwa 300 merupakan optimum global atau selalu terbaik pada pembagian data lain. Selisih kecil antarhasil belum diuji signifikansinya; eksperimen ini memakai satu pembagian data. Data test telah diperiksa pada eksperimen sebelumnya, sehingga evaluasi ulang pada test yang sama bukan validasi eksternal baru. Untuk klaim generalisasi yang lebih kuat diperlukan evaluasi tambahan dengan protokol yang ditetapkan sebelumnya.
+Sebanyak 50 pohon dipilih karena memiliki RMSE validation terendah di antara enam kandidat. Ini bukan bukti optimum global. Penambahan pohon tidak selalu menurunkan RMSE. Selisih kandidat belum diuji signifikansinya dan eksperimen hanya menggunakan satu pembagian data.
 
-Setelah pemilihan, dua metode dilatih ulang pada 854 data gabungan training dan validation, kemudian dievaluasi pada 151 data test. Model terpilih tetap ditentukan melalui validation. Tabel lengkap tersimpan di results/tree_count_comparison.csv dan grafik di results/tree_count_comparison.png. Hasil lama dicadangkan dalam results/archive.
+Kedua metode kemudian dilatih ulang pada 854 baris gabungan training dan validation, lalu dievaluasi pada 151 baris test. Test pernah diperiksa pada eksperimen sebelumnya, sehingga evaluasi ulang bukan validasi eksternal baru. Untuk klaim yang lebih luas diperlukan protokol tambahan dan data eksternal.
+
+Model akhir, metadata, serta hasil lokal diperbarui melalui `train.py`. Rincian contoh prediksi disimpan di `results/prediction_examples.json`, termasuk sampel testing baris keenam dan input baru bawaan. Hasil sebelumnya dicadangkan lokal di `results/archive` dan tidak diunggah ke GitHub.

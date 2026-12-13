@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import platform
+from importlib.metadata import version
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -36,6 +38,16 @@ FEATURE_COLUMNS = [
 TARGET_COLUMN = "Concrete compressive strength"
 RANDOM_STATE = 42
 TREE_COUNTS = (50, 100, 200, 300, 500, 700)
+DEMO_INPUT = {
+    "Cement": 265.0,
+    "Blast Furnace Slag": 20.0,
+    "Fly Ash": 0.0,
+    "Water": 185.7,
+    "Superplasticizer": 6.1,
+    "Coarse Aggregate": 968.0,
+    "Fine Aggregate": 780.0,
+    "Age": 28,
+}
 
 
 def load_data(data_path: Path = DATA_PATH) -> pd.DataFrame:
@@ -267,7 +279,37 @@ def main() -> None:
         }
         for column in FEATURE_COLUMNS
     }
+    example = pd.DataFrame([DEMO_INPUT], columns=FEATURE_COLUMNS)
+    sample = test[FEATURE_COLUMNS].iloc[[5]]
+    sample_actual = float(test[TARGET_COLUMN].iloc[5])
+    sample_prediction = float(selected_model.predict(sample)[0])
+    example_prediction = float(selected_model.predict(example)[0])
+    prediction_examples = {
+        "selected_model": selected_name,
+        "selected_n_estimators": best_tree_count if selected_name == "Random Forest Regression" else None,
+        "testing_sample": {
+            "position_one_based": 6,
+            "inputs": sample.iloc[0].to_dict(),
+            "actual_mpa": sample_actual,
+            "prediction_mpa": sample_prediction,
+            "absolute_error_mpa": abs(sample_actual - sample_prediction),
+        },
+        "new_input": {
+            "inputs": DEMO_INPUT,
+            "prediction_mpa": example_prediction,
+            "exists_in_dataset": bool((data[FEATURE_COLUMNS] == example.iloc[0]).all(axis=1).any()),
+            "within_feature_ranges": bool(((example.iloc[0] >= data[FEATURE_COLUMNS].min()) & (example.iloc[0] <= data[FEATURE_COLUMNS].max())).all()),
+        },
+        "max_test_absolute_error_mpa": float(np.abs(test[TARGET_COLUMN] - selected_prediction).max()),
+    }
+    save_metadata(prediction_examples, RESULTS_DIR / "prediction_examples.json")
     metadata: dict[str, object] = {
+        "environment": {
+            "python": platform.python_version(),
+            "packages": {name: version(name) for name in (
+                "numpy", "pandas", "scipy", "scikit-learn", "joblib", "matplotlib", "ucimlrepo"
+            )},
+        },
         "project_title": (
             "Sistem Prediksi Kuat Tekan Beton Berdasarkan Komposisi Campuran "
             "dan Umur Menggunakan Multiple Linear Regression dan Random Forest Regression"
@@ -319,6 +361,9 @@ def main() -> None:
         f"RMSE={selected_test_metrics['RMSE (MPa)']:.3f} MPa, "
         f"R2={selected_test_metrics['R2']:.3f}"
     )
+    print(f"Testing sample 6: actual={sample_actual:.3f} MPa, prediction={sample_prediction:.3f} MPa, absolute error={abs(sample_actual - sample_prediction):.3f} MPa")
+    print(f"New input prediction: {example_prediction:.3f} MPa")
+    print(f"Max test absolute error: {prediction_examples['max_test_absolute_error_mpa']:.3f} MPa")
     print(f"Saved model to {MODEL_PATH.relative_to(PROJECT_ROOT)}")
 
 

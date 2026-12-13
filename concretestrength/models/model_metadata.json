@@ -1,4 +1,16 @@
 {
+  "environment": {
+    "python": "3.13.15",
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.10.0",
+      "ucimlrepo": "0.0.7"
+    }
+  },
   "project_title": "Sistem Prediksi Kuat Tekan Beton Berdasarkan Komposisi Campuran dan Umur Menggunakan Multiple Linear Regression dan Random Forest Regression",
   "dataset": {
     "name": "Concrete Compressive Strength",
@@ -18,45 +30,45 @@
       500,
       700
     ],
-    "selected_n_estimators": 300,
+    "selected_n_estimators": 50,
     "criterion": "RMSE validation terendah; jika sama persis, pilih pohon lebih sedikit",
     "scope": "Terbaik di antara kandidat pada satu split dan random_state=42; bukan optimum global",
     "validation_results": [
       {
         "n_estimators": 50,
-        "MAE (MPa)": 3.307249403973507,
-        "RMSE (MPa)": 4.788751831080404,
-        "R2": 0.9091936716481351
+        "MAE (MPa)": 3.2865957615894015,
+        "RMSE (MPa)": 4.735491738253912,
+        "R2": 0.9112023197843295
       },
       {
         "n_estimators": 100,
-        "MAE (MPa)": 3.2990408167770426,
-        "RMSE (MPa)": 4.793947354161453,
-        "R2": 0.9089965253677741
+        "MAE (MPa)": 3.3002912582781474,
+        "RMSE (MPa)": 4.7652673368577005,
+        "R2": 0.9100821334759591
       },
       {
         "n_estimators": 200,
-        "MAE (MPa)": 3.276441758120468,
-        "RMSE (MPa)": 4.7905521740429595,
-        "R2": 0.9091253810910961
+        "MAE (MPa)": 3.2700528508356994,
+        "RMSE (MPa)": 4.778577974317706,
+        "R2": 0.9095791036919199
       },
       {
         "n_estimators": 300,
-        "MAE (MPa)": 3.2635473126248336,
-        "RMSE (MPa)": 4.765424694681155,
-        "R2": 0.910076194873827
+        "MAE (MPa)": 3.2562178976137957,
+        "RMSE (MPa)": 4.7535209450391465,
+        "R2": 0.9105248824916214
       },
       {
         "n_estimators": 500,
-        "MAE (MPa)": 3.2772305029959083,
-        "RMSE (MPa)": 4.7867736670265595,
-        "R2": 0.9092686777122221
+        "MAE (MPa)": 3.278672368338073,
+        "RMSE (MPa)": 4.7925095542961635,
+        "R2": 0.9090511046747333
       },
       {
         "n_estimators": 700,
-        "MAE (MPa)": 3.263554596341836,
-        "RMSE (MPa)": 4.775632807685264,
-        "R2": 0.9096905270244481
+        "MAE (MPa)": 3.2644108388520863,
+        "RMSE (MPa)": 4.781958254339798,
+        "R2": 0.9094511342181806
       }
     ]
   },
@@ -84,15 +96,15 @@
       "R2": 0.5795914908108712
     },
     "Random Forest Regression": {
-      "MAE (MPa)": 3.2635473126248336,
-      "RMSE (MPa)": 4.765424694681156,
-      "R2": 0.910076194873827
+      "MAE (MPa)": 3.2865957615894015,
+      "RMSE (MPa)": 4.735491738253913,
+      "R2": 0.9112023197843295
     }
   },
   "test_metrics_selected_model": {
-    "MAE (MPa)": 3.3818179969515416,
-    "RMSE (MPa)": 4.732073532230491,
-    "R2": 0.9183457209911082
+    "MAE (MPa)": 3.418371422264269,
+    "RMSE (MPa)": 4.7652383715971975,
+    "R2": 0.9171971586344598
   },
   "feature_ranges": {
     "Cement": {
@@ -139,35 +151,35 @@
   "feature_importance": [
     {
       "Feature": "Age",
-      "Importance": 0.35449029367739326
+      "Importance": 0.35408917104741466
     },
     {
       "Feature": "Cement",
-      "Importance": 0.30658414465591377
+      "Importance": 0.3044397255102809
     },
     {
       "Feature": "Water",
-      "Importance": 0.10106991854552949
+      "Importance": 0.10265431031169378
     },
     {
       "Feature": "Blast Furnace Slag",
-      "Importance": 0.0757934431303476
+      "Importance": 0.07499100995864962
     },
     {
       "Feature": "Superplasticizer",
-      "Importance": 0.0727271291102743
+      "Importance": 0.07206761682209582
     },
     {
       "Feature": "Fine Aggregate",
-      "Importance": 0.04266544584663331
+      "Importance": 0.044533086032487415
     },
     {
       "Feature": "Coarse Aggregate",
-      "Importance": 0.028712146668710525
+      "Importance": 0.02833227746530324
     },
     {
       "Feature": "Fly Ash",
-      "Importance": 0.017957478365197833
+      "Importance": 0.018892802852074588
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "selected_model": "Random Forest Regression",
+  "selected_n_estimators": 50,
+  "testing_sample": {
+    "position_one_based": 6,
+    "inputs": {
+      "Cement": 212.0,
+      "Blast Furnace Slag": 141.3,
+      "Fly Ash": 0.0,
+      "Water": 203.5,
+      "Superplasticizer": 0.0,
+      "Coarse Aggregate": 973.4,
+      "Fine Aggregate": 750.0,
+      "Age": 28.0
+    },
+    "actual_mpa": 33.0,
+    "prediction_mpa": 33.789000000000016,
+    "absolute_error_mpa": 0.7890000000000157
+  },
+  "new_input": {
+    "inputs": {
+      "Cement": 265.0,
+      "Blast Furnace Slag": 20.0,
+      "Fly Ash": 0.0,
+      "Water": 185.7,
+      "Superplasticizer": 6.1,
+      "Coarse Aggregate": 968.0,
+      "Fine Aggregate": 780.0,
+      "Age": 28
+    },
+    "prediction_mpa": 35.46500000000001,
+    "exists_in_dataset": false,
+    "within_feature_ranges": true
+  },
+  "max_test_absolute_error_mpa": 22.303400000000018
+}
